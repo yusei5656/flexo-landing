@@ -2,8 +2,10 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView, animate, AnimatePresence } from "framer-motion";
-import { ArrowRight, Zap, GraduationCap, ShieldCheck, Check, Menu, X } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { ArrowRight, Zap, GraduationCap, ShieldCheck, Menu, X, Download } from "lucide-react";
+
+const APP_STORE_URL = "https://apps.apple.com/ca/app/flexo/id6761592119";
+const CONTACT_EMAIL = "flexoapp.team@gmail.com";
 
 const gradientTextStyle = {
   backgroundImage: "linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #8b5cf6 100%)",
@@ -53,10 +55,6 @@ const navLinks = [
 ];
 
 export default function Home() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
   const [activeRole, setActiveRole] = useState<"worker" | "employer">("employer");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -71,40 +69,6 @@ export default function Home() {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !name) return;
-
-    setStatus("loading");
-    setErrorMsg("");
-
-    try {
-      const { error } = await supabase
-        .from("waitlist")
-        .insert({
-          name: name.trim(),
-          email: email.toLowerCase().trim(),
-        });
-
-      if (error) {
-        if (error.code === "23505") {
-          setErrorMsg("You're already on the list. We'll be in touch!");
-        } else {
-          setErrorMsg("Something went wrong. Please try again.");
-        }
-        setStatus("error");
-        return;
-      }
-
-      setStatus("success");
-      setEmail("");
-      setName("");
-    } catch {
-      setErrorMsg("Something went wrong. Please try again.");
-      setStatus("error");
-    }
-  };
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -136,14 +100,16 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Right side: Join waitlist + Mobile hamburger */}
+          {/* Right side: Download app + Mobile hamburger */}
           <div className="flex items-center gap-3">
-            <button
-              onClick={() => scrollTo("waitlist")}
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-5 py-2 bg-black text-white text-sm font-semibold rounded-full hover:bg-gray-800 transition whitespace-nowrap"
             >
-              Join waitlist
-            </button>
+              Download app
+            </a>
 
             {/* Mobile menu button */}
             <button
@@ -195,13 +161,15 @@ export default function Home() {
               </div>
 
               <div className="px-6 pb-12">
-                <button
-                  onClick={() => scrollTo("waitlist")}
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full px-8 py-4 bg-black text-white font-semibold rounded-full hover:bg-gray-800 transition flex items-center justify-center gap-2"
                 >
-                  Join the waitlist
+                  Download app
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </a>
               </div>
             </div>
           </motion.div>
@@ -248,13 +216,15 @@ export default function Home() {
             <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-10">
               The workforce platform that instantly matches workers and businesses — built on speed, skill, and respect.
             </p>
-            <button
-              onClick={() => scrollTo("waitlist")}
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 bg-black text-white font-semibold rounded-full hover:bg-gray-800 transition group"
             >
-              Join the waitlist
+              Download app
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-            </button>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -648,7 +618,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* === 11. WAITLIST === */}
+      {/* === 11. DOWNLOAD === */}
       <section id="waitlist" className="py-32 md:py-48 px-6 border-t border-gray-100 scroll-mt-24">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
@@ -657,75 +627,33 @@ export default function Home() {
           transition={{ duration: 0.8 }}
           className="max-w-3xl mx-auto text-center"
         >
-          <p className="label-en text-gray-500 mb-6">LAUNCHING SOON</p>
+          <p className="label-en text-gray-500 mb-6">AVAILABLE NOW</p>
           <h2 className="heading-display text-5xl md:text-7xl text-black mb-8">
-            Be among the<br />
-            <span style={gradientTextStyle}>first to know.</span>
+            Get the<br />
+            <span style={gradientTextStyle}>Flexo app.</span>
           </h2>
           <p className="text-lg md:text-xl text-gray-600 mb-12 max-w-xl mx-auto leading-relaxed">
-            Join the waitlist and we&apos;ll let you know the moment Flexo goes live. Early members will receive exclusive perks at launch.
+            Flexo is live on the App Store. Download it now to start matching shifts and workers in Toronto.
           </p>
 
-          {status === "success" ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="bg-black text-white rounded-3xl p-12 max-w-md mx-auto"
-            >
-              <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center mx-auto mb-6">
-                <Check className="w-8 h-8 text-white" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3">You&apos;re in.</h3>
-              <p className="text-white/70">
-                Thanks for joining{name ? `, ${name}` : ""}. We&apos;ll be in touch when Flexo launches.
-              </p>
-            </motion.div>
-          ) : (
-            <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-3">
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
-                className="w-full px-6 py-4 border border-gray-200 rounded-full focus:outline-none focus:border-black transition text-base"
-                disabled={status === "loading"}
-              />
-              <div className="flex flex-col sm:flex-row gap-3">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  className="flex-1 px-6 py-4 border border-gray-200 rounded-full focus:outline-none focus:border-black transition text-base"
-                  disabled={status === "loading"}
-                />
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="px-8 py-4 bg-black text-white font-semibold rounded-full hover:bg-gray-800 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 group"
-                >
-                  {status === "loading" ? (
-                    "Joining..."
-                  ) : (
-                    <>
-                      Join
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
-                    </>
-                  )}
-                </button>
-              </div>
+          <a
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-10 py-5 bg-black text-white font-semibold rounded-full hover:bg-gray-800 transition group text-lg"
+          >
+            <Download className="w-5 h-5" />
+            Download app
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+          </a>
 
-              {errorMsg && (
-                <p className="text-sm text-red-500 mt-4">{errorMsg}</p>
-              )}
-
-              <p className="text-xs text-gray-400 mt-6">
-                No spam. Just one email when we&apos;re ready. Unsubscribe anytime.
-              </p>
-            </form>
-          )}
+          <p className="text-xs text-gray-400 mt-8">
+            Available on iOS. Questions? Reach us at{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:text-black transition">
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
         </motion.div>
       </section>
 
@@ -790,7 +718,7 @@ export default function Home() {
               Terms
             </a>
             <a
-              href="mailto:flexoapp.team@gmail.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="hover:text-black transition"
             >
               Contact
