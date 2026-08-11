@@ -664,7 +664,7 @@ export default function Home() {
           <div className="flex flex-col items-center md:items-start gap-2">
             <div className="font-bold text-black text-lg">Flexo</div>
             <a
-              href="https://www.instagram.com/flexo.ca"
+              href="https://www.instagram.com/flexo.app"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow Flexo on Instagram"
@@ -694,7 +694,7 @@ export default function Home() {
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="url(#instagram-gradient)" />
               </svg>
               <span className="text-gray-600 group-hover:text-black transition font-medium">
-                @flexo.ca
+                @flexo.app
               </span>
             </a>
           </div>
